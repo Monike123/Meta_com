@@ -61,7 +61,7 @@ def run_agent_inference():
     yield combined_output
 
 # Create professional Gradio interface layout
-with gr.Blocks(theme=gr.themes.Soft(primary_hue="blue", secondary_hue="indigo")) as ui:
+with gr.Blocks() as ui:
     gr.Markdown("# 🤖 Meta_com: OpenEnv Autonomous Git Agent")
     
     gr.Markdown(
@@ -94,8 +94,7 @@ with gr.Blocks(theme=gr.themes.Soft(primary_hue="blue", secondary_hue="indigo"))
                 label="Environment stdout Logging Streams",
                 interactive=False,
                 lines=20,
-                max_lines=30,
-                show_copy_button=True
+                max_lines=30
             )
             
     start_button.click(
