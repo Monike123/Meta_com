@@ -34,11 +34,13 @@ from openai import OpenAI
 
 from my_env_v4 import MyEnvV4Action, MyEnvV4Env
 
-IMAGE_NAME = os.getenv("IMAGE_NAME") # If you are using docker image 
-API_KEY = os.getenv("HF_TOKEN") or os.getenv("API_KEY") or "fake-key"
+API_BASE_URL = os.getenv("API_BASE_URL", "https://router.huggingface.co/v1")
+MODEL_NAME = os.getenv("MODEL_NAME", "Qwen/Qwen2.5-72B-Instruct")
+HF_TOKEN = os.getenv("HF_TOKEN")
 
-API_BASE_URL = os.getenv("API_BASE_URL") or "https://router.huggingface.co/v1"
-MODEL_NAME = os.getenv("MODEL_NAME") or "Qwen/Qwen2.5-72B-Instruct"
+# Optional - if you use from_docker_image():
+LOCAL_IMAGE_NAME = os.getenv("LOCAL_IMAGE_NAME")
+
 TASK_NAME = os.getenv("MY_ENV_V4_TASK", "echo")
 BENCHMARK = os.getenv("MY_ENV_V4_BENCHMARK", "my_env_v4")
 MAX_STEPS = 8
@@ -97,7 +99,7 @@ def get_model_message(client: OpenAI, step: int, last_echoed: str, last_reward: 
     user_prompt = build_user_prompt(step, last_echoed, last_reward, history)
     
     # Simple fallback heuristic to return valid text if credentials aren't set yet during build/test.
-    if API_KEY == "fake-key":
+    if HF_TOKEN is None or HF_TOKEN == "fake-key":
         return f"Echo bot test message {step}"
         
     try:
@@ -120,9 +122,10 @@ def get_model_message(client: OpenAI, step: int, last_echoed: str, last_reward: 
 
 async def main() -> None:
     # Disable actual network errors if API key isn't provided locally
-    client = OpenAI(base_url=API_BASE_URL, api_key=API_KEY)
+    api_key_to_use = HF_TOKEN if HF_TOKEN else "fake-key"
+    client = OpenAI(base_url=API_BASE_URL, api_key=api_key_to_use)
 
-    env = await MyEnvV4Env.from_docker_image(IMAGE_NAME)
+    env = await MyEnvV4Env.from_docker_image(LOCAL_IMAGE_NAME)
 
     history: List[str] = []
     rewards: List[float] = []

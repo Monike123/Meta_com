@@ -26,7 +26,7 @@ def health():
 # UI / Frontend Execution (Gradio)
 # --------------------------
 
-def run_agent_inference():
+def run_agent_inference(selected_env: str):
     """
     Runs the inference.py script in a subprocess and yields stdout line-by-line
     to stream it into a Gradio textbox. This gives a highly professional visual
@@ -34,12 +34,18 @@ def run_agent_inference():
     """
     command = ["python", "-u", "inference.py"]
     
-    combined_output = "Starting the Meta_com OpenEnv Auto-Agent...\n"
+    # Pass the selected environment benchmark into the inference script
+    test_env = os.environ.copy()
+    test_env["MY_ENV_V4_BENCHMARK"] = selected_env
+    
+    combined_output = f"Starting the Meta_com Auto-Agent...\n"
+    combined_output += f"Target Benchmark: {selected_env}\n"
     combined_output += "Initializing Docker Environment and OpenEnv Subsystems...\n\n"
     yield combined_output
     
     process = subprocess.Popen(
         command,
+        env=test_env,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
         text=True,
@@ -77,6 +83,11 @@ with gr.Blocks() as ui:
     with gr.Row():
         with gr.Column(scale=1):
             gr.Markdown("### Controls")
+            env_dropdown = gr.Dropdown(
+                choices=["my_env_v4", "git_conflict_simple", "git_conflict_complex", "echo_test_sandbox"],
+                value="my_env_v4",
+                label="Target Environment / Benchmark"
+            )
             start_button = gr.Button("🚀 Run OpenEnv API Inference Test", variant="primary")
             gr.Markdown(
                 """
@@ -99,7 +110,7 @@ with gr.Blocks() as ui:
             
     start_button.click(
         fn=run_agent_inference,
-        inputs=[],
+        inputs=[env_dropdown],
         outputs=[terminal_out]
     )
 
