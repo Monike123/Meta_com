@@ -1,3 +1,12 @@
+---
+title: Meta_com OpenEnv Agent
+emoji: 🤖
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
+
 <div align="center">
   <img src="https://img.shields.io/badge/Status-Beta-blue?style=for-the-badge" alt="Status Badge">
   <img src="https://img.shields.io/badge/Platform-Hugging_Face-orange?style=for-the-badge" alt="HF Badge">
