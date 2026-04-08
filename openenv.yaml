@@ -1,0 +1,7 @@
+name: "meta-com"
+version: "1.2.0"
+description: "Meta_com: Autonomous Git Conflict Resolution Agent Environment"
+authors:
+  - "Meta_com Team"
+type: "environment"
+image: "meta-com-env"
