@@ -5,3 +5,19 @@ authors:
   - "Meta_com Team"
 type: "environment"
 image: "meta-com-env"
+
+tasks:
+  - id: "git_conflict_trivial"
+    name: "Trivial Git Merge Conflict Resolution"
+    description: "Resolve simple whitespace / formatting conflicts"
+    grader: "inference:clamp_score"
+
+  - id: "git_conflict_multifile"
+    name: "Multi-File Git Merge Conflict Resolution"
+    description: "Reconcile cross-file API signature conflicts"
+    grader: "inference:clamp_score"
+
+  - id: "git_conflict_semantic"
+    name: "Semantic Git Merge Conflict Resolution"
+    description: "Synthesize competing logic from two branches"
+    grader: "inference:clamp_score"

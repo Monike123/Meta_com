@@ -84,7 +84,12 @@ with gr.Blocks() as ui:
         with gr.Column(scale=1):
             gr.Markdown("### Controls")
             env_dropdown = gr.Dropdown(
-                choices=["my_env_v4", "git_conflict_simple", "git_conflict_complex", "echo_test_sandbox"],
+                choices=[
+                    "my_env_v4",
+                    "git_conflict_trivial",
+                    "git_conflict_multifile",
+                    "git_conflict_semantic",
+                ],
                 value="my_env_v4",
                 label="Target Environment / Benchmark"
             )
